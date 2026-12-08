@@ -27,6 +27,7 @@ A curated, opinionated list of AI tools, skills, and resources. Tools change fas
   - [Text to speech and voice cloning](#text-to-speech-and-voice-cloning)
   - [Image and video](#image-and-video)
   - [Uncensored models](#uncensored-models)
+- [Model access: subscriptions vs API](#model-access-subscriptions-vs-api)
 - [Cloud / hosted](#cloud--hosted)
 - [Research](#research)
 
@@ -156,6 +157,60 @@ For local use. Check licenses and use responsibly.
 - [UGI Leaderboard](https://huggingface.co/spaces/beepbeepbruh/UGI-Leaderboard) - uncensored general intelligence rankings
 - [Jailbroken Llama 3.1 8B Instruct](https://www.reddit.com/r/LocalLLaMA/comments/1ec6apr/jailbroken_llama318binstruct/) - r/LocalLLaMA thread
 - [Uncensored AI models](https://www.reddit.com/r/ollama/comments/1ij7nuo/uncensored_ai_models/) - r/ollama thread
+
+---
+
+## Model access: subscriptions vs API
+
+The most common confusion. There are two separate ways to pay for the same model, and they do not overlap.
+
+| | **Subscription (chat plan)** | **API access (pay per use)** |
+| --- | --- | --- |
+| Who it's for | People using the vendor's own app | Scripts, agents, IDEs, anything you wire up yourself |
+| How you pay | Flat monthly fee with usage caps | Prepaid credits or a bill based on tokens used |
+| How you authenticate | Log in to the vendor's app | API key from the vendor's developer console |
+| Works in third-party tools | Usually not | Yes, that's the point |
+| Cost shape | Predictable, capped | Unpredictable, scales with usage |
+
+**Rules of thumb**
+
+1. A chat subscription does not include API access. Anthropic states this outright for Claude Pro and Max, and the other big vendors follow the same pattern (ChatGPT vs the OpenAI API, the Gemini app vs a Google AI Studio key). Two products, two bills.
+2. Some vendor-made tools can use your subscription instead of an API key. Claude Code can log in with a Pro or Max plan. Watch for a stray API key environment variable: if `ANTHROPIC_API_KEY` is set, Claude Code uses it and bills the API instead of your plan.
+3. Anything that asks you for an "API key" (most third-party IDEs, agent harnesses, n8n, AnythingLLM) wants pay-per-use access, not a subscription login.
+4. Local models via Ollama cost nothing per token. You pay in hardware and electricity.
+5. Prices and limits move constantly. This list links to the pricing pages and leaves numbers out on purpose.
+
+### Direct from the model maker
+
+Create an account in the developer console, add credits or a card, generate a key.
+
+| Provider | API console | Notes |
+| --- | --- | --- |
+| Anthropic (Claude) | [console.anthropic.com](https://console.anthropic.com) | Billed separately from Claude Pro and Max |
+| OpenAI | [platform.openai.com](https://platform.openai.com) | Billed separately from ChatGPT plans |
+| Google (Gemini) | [aistudio.google.com](https://aistudio.google.com) | Free tier with rate limits, paid tier through Google Cloud billing |
+| DeepSeek | [platform.deepseek.com](https://platform.deepseek.com) | Cheap per-token pricing, OpenAI-compatible API |
+| Z.ai (GLM) | [z.ai](https://z.ai) | GLM models, popular for coding agents |
+| Mistral | [console.mistral.ai](https://console.mistral.ai) | Open-weight and hosted models |
+| Groq | [groq.com](https://groq.com) | Fast inference of open models |
+
+### Gateways and aggregators
+
+One key, many models. Useful when you want to swap models without opening ten accounts.
+
+- [OpenRouter](https://openrouter.ai) - one OpenAI-compatible API in front of hundreds of models, billed from a single credit balance. Supports bring-your-own-key (BYOK) if you would rather pay the providers directly and use OpenRouter for routing and analytics. Has a free tier of models with tight rate limits.
+- [Ollama Cloud](https://ollama.com/pricing) - same Ollama CLI and API, but the model runs on Ollama's hardware instead of yours. Local use stays free and unlimited. Cloud plans bill per token with a monthly pool of usage credits.
+
+### Which one do I want?
+
+| Situation | Use |
+| --- | --- |
+| Chatting, writing, research in the vendor's app | Subscription |
+| Vendor's own coding tool (Claude Code, Codex, Gemini CLI) | Subscription or API key, depending on the tool |
+| Third-party IDE or agent that asks for a key | API key |
+| Trying many models, swapping often | OpenRouter |
+| Private data, no per-token bill, enough GPU | Local with Ollama |
+| Big open model, no GPU | Ollama Cloud or a hosted open-model provider |
 
 ---
 
