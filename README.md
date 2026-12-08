@@ -15,6 +15,7 @@ A curated, opinionated list of AI tools, skills, and resources. Tools change fas
 
 ## Contents
 
+- [Customization](#customization)
 - [Works with either](#works-with-either)
   - [Skills](#skills)
   - [Agents and workspaces](#agents-and-workspaces)
@@ -30,6 +31,18 @@ A curated, opinionated list of AI tools, skills, and resources. Tools change fas
 - [Model access: subscriptions vs API](#model-access-subscriptions-vs-api)
 - [Cloud / hosted](#cloud--hosted)
 - [Research](#research)
+
+---
+
+## Customization
+
+Make Claude, ChatGPT, Gemini and coding agents follow your preferences instead of correcting them every chat. Where to paste instructions in each tool, plus a copyable preference set and a starter `AGENTS.md`.
+
+- [Customization guide](customization/README.md) - layers (global, memory, project, repo) and where each tool keeps them
+- [Preferences](customization/preferences.md) - copy-paste instructions, short and full versions
+- [AGENTS.md starter](customization/AGENTS.md) - instruction file for coding agents
+
+---
 
 ## Works with either
 
